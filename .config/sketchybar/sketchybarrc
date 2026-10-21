@@ -70,6 +70,11 @@ source "$ITEM_DIR/front_app.sh"
 source "$ITEM_DIR/spotify.sh"
 
 # Right
+source "$ITEM_DIR/weather.sh"
+source "$ITEM_DIR/wifi.sh"
+source "$ITEM_DIR/mic.sh"
+source "$ITEM_DIR/trash.sh"
+source "$ITEM_DIR/ram.sh"
 source "$ITEM_DIR/calendar.sh"
 source "$ITEM_DIR/brew.sh"
 source "$ITEM_DIR/github.sh"

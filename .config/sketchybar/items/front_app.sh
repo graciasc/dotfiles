@@ -1,6 +1,6 @@
 #!/bin/bash
 
-FRONT_APP_SCRIPT='sketchybar --set $NAME label="$INFO"'
+FRONT_APP_SCRIPT='sketchybar --set $NAME label="$(if [ ${#INFO} -gt 25 ]; then printf "%s…" "${INFO:0:24}"; else printf "%s" "$INFO"; fi)"'
 
 yabai=(
   script="$PLUGIN_DIR/yabai.sh"

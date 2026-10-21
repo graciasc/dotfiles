@@ -23,7 +23,7 @@ update() {
   COLOR=$BLUE
   args+=(--set github.bell icon.color=$COLOR)
 
-  while read -r repo url type title 
+  while read -r repo url type title
   do
     COUNTER=$((COUNTER + 1))
     IMPORTANT="$(echo "$title" | egrep -i "(deprecat|break|broke)")"
@@ -33,24 +33,31 @@ update() {
     if [ "${repo}" = "" ] && [ "${title}" = "" ]; then
       repo="Note"
       title="No new notifications"
-    fi 
+    fi
+    # Derive the html_url locally from the api url instead of a gh api
+    # round-trip per notification: api.github.com/repos/O/R/issues/N
+    # -> github.com/O/R/issues/N (and /pulls/ -> /pull/).
+    URL="$(echo "$url" | sed -e "s/^'//" -e "s/'$//" \
+                            -e "s#https://api.github.com/repos/#https://github.com/#" \
+                            -e "s#/pulls/#/pull/#")"
+
     case "${type}" in
-      "'Issue'") COLOR=$GREEN; ICON=$GIT_ISSUE; URL="$(gh api "$(echo "${url}" | sed -e "s/^'//" -e "s/'$//")" | jq .html_url)"
+      "'Issue'") COLOR=$GREEN; ICON=$GIT_ISSUE
       ;;
       "'Discussion'") COLOR=$WHITE; ICON=$GIT_DISCUSSION; URL="https://www.github.com/notifications"
       ;;
-      "'PullRequest'") COLOR=$MAGENTA; ICON=$GIT_PULL_REQUEST; URL="$(gh api "$(echo "${url}" | sed -e "s/^'//" -e "s/'$//")" | jq .html_url)"
+      "'PullRequest'") COLOR=$MAGENTA; ICON=$GIT_PULL_REQUEST
       ;;
-      "'Commit'") COLOR=$WHITE; ICON=$GIT_COMMIT; URL="$(gh api "$(echo "${url}" | sed -e "s/^'//" -e "s/'$//")" | jq .html_url)"
+      "'Commit'") COLOR=$WHITE; ICON=$GIT_COMMIT
       ;;
     esac
-    
+
     if [ "$IMPORTANT" != "" ]; then
       COLOR=$RED
       ICON=􀁞
       args+=(--set github.bell icon.color=$COLOR)
     fi
-    
+
     notification=(
       label="$(echo "$title" | sed -e "s/^'//" -e "s/'$//")"
       icon="$ICON $(echo "$repo" | sed -e "s/^'//" -e "s/'$//"):"
@@ -65,7 +72,7 @@ update() {
 
     args+=(--clone github.notification.$COUNTER github.template \
            --set github.notification.$COUNTER "${notification[@]}")
-  done <<< "$(echo "$NOTIFICATIONS" | jq -r '.[] | [.repository.name, .subject.latest_comment_url, .subject.type, .subject.title] | @sh')"
+  done <<< "$(echo "$NOTIFICATIONS" | jq -r '.[] | [.repository.name, .subject.url, .subject.type, .subject.title] | @sh')"
 
   sketchybar -m "${args[@]}" > /dev/null
 

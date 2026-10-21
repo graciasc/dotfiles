@@ -6,7 +6,9 @@ update() {
     WIDTH="0"
   fi
 
-  sketchybar --animate tanh 20 --set $NAME icon.highlight=$SELECTED label.width=$WIDTH
+  # Width tween between "dynamic" and 0 re-measures the label every frame,
+  # which visibly flickers while two spaces animate at once — snap it.
+  sketchybar --set $NAME icon.highlight=$SELECTED label.width=$WIDTH
 }
 
 mouse_clicked() {

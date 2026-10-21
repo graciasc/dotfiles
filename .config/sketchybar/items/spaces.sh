@@ -31,7 +31,7 @@ do
 
   sketchybar --add space space.$sid left    \
              --set space.$sid "${space[@]}" \
-             --subscribe space.$sid mouse.clicked
+           --subscribe space.$sid mouse.clicked space_change
 done
 
 spaces=(
@@ -48,7 +48,7 @@ separator=(
   padding_right=15
   label.drawing=off
   associated_display=active
-  click_script='yabai -m space --create && sketchybar --trigger space_change'
+  click_script='NEW_SPACE_INDEX="$(yabai -m query --spaces --display | jq "map(select(.\"is-native-fullscreen\" == false))[-1].index + 1")" && yabai -m space --create && yabai -m space --focus "$NEW_SPACE_INDEX" && sketchybar --trigger space_change --trigger windows_on_spaces'
   icon.color=$WHITE
 )
 

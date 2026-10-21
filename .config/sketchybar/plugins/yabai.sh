@@ -39,23 +39,28 @@ window_state() {
 }
 
 windows_on_spaces () {
-  CURRENT_SPACES="$(yabai -m query --displays | jq -r '.[].spaces | @sh')"
+  # Map each space to its app icons. Window `.space` and item names are
+  # both space indices, so key everything on the index.
+  source "$HOME/.config/sketchybar/plugins/icon_map_fn.sh"
+
+  SPACES="$(yabai -m query --spaces)"
+  WINDOWS="$(yabai -m query --windows)"
 
   args=()
-  while read -r line
+  while read -r index
   do
-    for space in $line
-    do
-      icon_strip=" "
-      apps=$(yabai -m query --windows --space $space | jq -r ".[].app")
-      if [ "$apps" != "" ]; then
-        while IFS= read -r app; do
-          icon_strip+=" $($HOME/.config/sketchybar/plugins/icon_map.sh "$app")"
-        done <<< "$apps"
-      fi
-      args+=(--set space.$space label="$icon_strip" label.drawing=on)
-    done
-  done <<< "$CURRENT_SPACES"
+    icon_strip=" "
+    while IFS= read -r app; do
+      icon_map "$app"
+      icon_strip+=" $icon_result"
+    done <<< "$(echo "$WINDOWS" | jq -r --argjson index "$index" '.[] | select(.space == $index) | .app')"
+
+    if [ "$icon_strip" != " " ]; then
+      args+=(--set space.$index label="$icon_strip" label.drawing=on)
+    else
+      args+=(--set space.$index label.drawing=off)
+    fi
+  done < <(echo "$SPACES" | jq -r '.[].index')
 
   sketchybar -m "${args[@]}"
 }
