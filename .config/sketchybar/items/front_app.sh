@@ -1,7 +1,5 @@
 #!/bin/bash
 
-FRONT_APP_SCRIPT='sketchybar --set $NAME label="$(if [ ${#INFO} -gt 25 ]; then printf "%s…" "${INFO:0:24}"; else printf "%s" "$INFO"; fi)"'
-
 yabai=(
   script="$PLUGIN_DIR/yabai.sh"
   icon.font="$FONT:Bold:16.0"
@@ -13,9 +11,10 @@ yabai=(
 )
 
 front_app=(
-  script="$FRONT_APP_SCRIPT"
-  icon.drawing=off
+  script="$PLUGIN_DIR/front_app.sh"
   padding_left=0
+  icon.font="sketchybar-app-font:Regular:16.0"
+  icon.color=$WHITE
   label.color=$WHITE
   label.font="$FONT:Black:12.0"
   associated_display=active
@@ -32,4 +31,3 @@ sketchybar --add event window_focus            \
            --add item front_app left           \
            --set front_app "${front_app[@]}"   \
            --subscribe front_app front_app_switched
-

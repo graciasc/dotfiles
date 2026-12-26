@@ -4,7 +4,8 @@ source "$HOME/.config/sketchybar/colors.sh"
 update() {
   IP="$(ipconfig getifaddr en0 2>/dev/null)"
   if [ -n "$IP" ]; then
-    SSID="$(networksetup -getairportnetwork en0 2>/dev/null | sed 's/^Current Wi-Fi Network: //;s/$//')"
+    SSID="$(ipconfig getsummary en0 2>/dev/null | awk -F ' SSID : ' '/ SSID : / {print $2; exit}')"
+    [ -z "$SSID" ] && SSID="Connected"
     sketchybar --set "$NAME" icon="􀙇" icon.color=$BLUE label="$SSID" label.color=$BLUE
   else
     sketchybar --set "$NAME" icon="􀙈" icon.color=$GREY label="" 
@@ -18,7 +19,7 @@ mouse_clicked() {
     return
   fi
 
-  SSID="$(networksetup -getairportnetwork en0 2>/dev/null | sed 's/^Current Wi-Fi Network: //;s/$//')"
+  SSID="$(ipconfig getsummary en0 2>/dev/null | awk -F ' SSID : ' '/ SSID : / {print $2; exit}')"
   IP_ADDR="$(ipconfig getifaddr en0)"
 
   sketchybar --set "$NAME" popup.horizontal=on popup.align=center \

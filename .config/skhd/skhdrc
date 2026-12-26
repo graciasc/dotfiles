@@ -207,16 +207,16 @@ shift + alt - g : yabai -m window --display east; yabai -m display --focus east;
 # shift + alt - n : yabai -m window --space next;
 ctrl - tab : yabai -m space --focus recent;
 
-ctrl - 1 : yabai -m space --focus 1; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 2 : yabai -m space --focus 2; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 3 : yabai -m space --focus 3; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 4 : yabai -m space --focus 4; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 5 : yabai -m space --focus 5; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 6 : yabai -m space --focus 6; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 7 : yabai -m space --focus 7; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 8 : yabai -m space --focus 8; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 9 : yabai -m space --focus 9; sleep 0.5; yabai -m window --focus 1 first ;
-ctrl - 0 : yabai -m space --focus 0; sleep 0.5; yabai -m window --focus 1 first ;
+ctrl - 1 : yabai -m space --focus 1; sleep 0.5; yabai -m window --focus first ;
+ctrl - 2 : yabai -m space --focus 2; sleep 0.5; yabai -m window --focus first ;
+ctrl - 3 : yabai -m space --focus 3; sleep 0.5; yabai -m window --focus first ;
+ctrl - 4 : yabai -m space --focus 4; sleep 0.5; yabai -m window --focus first ;
+ctrl - 5 : yabai -m space --focus 5; sleep 0.5; yabai -m window --focus first ;
+ctrl - 6 : yabai -m space --focus 6; sleep 0.5; yabai -m window --focus first ;
+ctrl - 7 : yabai -m space --focus 7; sleep 0.5; yabai -m window --focus first ;
+ctrl - 8 : yabai -m space --focus 8; sleep 0.5; yabai -m window --focus first ;
+ctrl - 9 : yabai -m space --focus 9; sleep 0.5; yabai -m window --focus first ;
+ctrl - 0 : yabai -m space --focus 0; sleep 0.5; yabai -m window --focus first ;
 
  # move window to space #
 shift + ctrl - 1 : yabai -m window --space 1;

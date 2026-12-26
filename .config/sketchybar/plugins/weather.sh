@@ -9,7 +9,7 @@ get_weather() {
   LON=$(echo "$LOC" | jq -r '.lon // empty')
   [ -z "$LAT" ] || [ -z "$LON" ] && return 1
 
-  W=$(curl -s --max-time 8 "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&timezone=auto" 2>/dev/null)
+  W=$(curl -s --max-time 8 "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto" 2>/dev/null)
   TEMP=$(echo "$W" | jq -r '.current.temperature_2m // empty')
   CODE=$(echo "$W" | jq -r '.current.weather_code // empty')
   [ -z "$TEMP" ] || [ -z "$CODE" ] && return 1
@@ -30,7 +30,7 @@ get_weather() {
     *) ICON="􀌂"; DESC="Unknown" ;;
   esac
 
-  echo "$ICON|${TEMP}°C|$DESC"
+  echo "$ICON|${TEMP}°F|$DESC"
 }
 
 update() {
@@ -41,10 +41,10 @@ update() {
   fi
 
   COLOR=$GREEN
-  T=${TEMP%°C}
+  T=${TEMP%°F}
   if [ "$T" != "--" ]; then
-    [ "$T" -ge 30 ] 2>/dev/null && COLOR=$RED
-    [ "$T" -ge 25 ] 2>/dev/null && [ "$T" -lt 30 ] && COLOR=$ORANGE
+    [ "$T" -ge 86 ] 2>/dev/null && COLOR=$RED
+    [ "$T" -ge 77 ] 2>/dev/null && [ "$T" -lt 86 ] && COLOR=$ORANGE
   fi
 
   sketchybar --set "$NAME" icon="$ICON" icon.color=$COLOR label="$TEMP" label.color=$WHITE

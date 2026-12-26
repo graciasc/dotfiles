@@ -2,8 +2,8 @@
 # for this to work you must configure sudo such that
 # it will be able to run the command without password
 #
-sudo yabai --load-sa
-yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+sudo "/Users/graciasc/Library/Application Support/yabai/yabai" --load-sa
+yabai -m signal --add event=dock_did_restart action="sudo '/Users/graciasc/Library/Application Support/yabai/yabai' --load-sa"
 
 # .. more yabai startup stuff
 # set -x
@@ -119,13 +119,14 @@ yabai -m config mouse_action1 move
 yabai -m config mouse_action2 resize
 
 # when window is dropped in center of another window, swap them (on edges it will split it)
-yabai -m mouse_drop_action swap
+# (mouse_drop_action CLI removed in v7; default swap behavior applies)
 
 # disable specific apps
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Calculator$" manage=off
 yabai -m rule --add app="^Karabiner-Elements$" manage=off
 yabai -m rule --add app="^QuickTime Player$" manage=off
+yabai -m rule --add app="^Mail$" subrole="^AXDialog$" manage=off
 
 yabai -m signal --add event=window_focused action="sketchybar --trigger window_focus"
 yabai -m signal --add event=window_created action="sketchybar --trigger windows_on_spaces"
