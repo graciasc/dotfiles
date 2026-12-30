@@ -12,6 +12,7 @@
 - zshrc
 - borderiq
 - rex (`~/.config/rex/init.lua`, stowed via `.config`)
+- ai (my coding agents and skills, see [ai/README.md](ai/README.md))
 
 ## Rex setup on a new device
 
