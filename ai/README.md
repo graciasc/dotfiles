@@ -7,6 +7,7 @@ I say what I want. One agent writes it, others try to prove it wrong, and I deci
 | Plan | me | A bigger change starts with a short written plan. No code until a person says yes. |
 | Write | [builder](agents/builder.md) | Makes one change, following the project's own rules. |
 | Try | [verifier](agents/verifier.md) | Uses it the way a person would, and adds the tests that are missing. |
+| Security | [security-checker](agents/security-checker.md) | Runs it the way it runs online, and tries to open everything as a stranger. |
 | Quality | [principle-checker](agents/principle-checker.md) | Looks for code that will be hard to change later. |
 | Attack | [devils-advocate](agents/devils-advocate.md) | Assumes the change is wrong and tries to prove it. |
 | Decide | [arbiter](agents/arbiter.md) | Tests every finding. Only the real ones get fixed. |
@@ -19,7 +20,7 @@ The agents are written for [omp](https://github.com/can1357/oh-my-pi).
 
 ## Start a change
 
-> Use builder to add …, then verifier, principle-checker, devils-advocate and arbiter. Let builder fix what the arbiter confirms, in at most two rounds. Then open a pull request and use pr-checker.
+> Use builder to add …, then verifier, security-checker, principle-checker, devils-advocate and arbiter. Let builder fix what the arbiter confirms, in at most two rounds. Then open a pull request and use pr-checker.
 
 Keep the limit, because reviewers can always find something smaller to fix.
 
